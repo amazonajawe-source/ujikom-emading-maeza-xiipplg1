@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Admin Functions</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { padding: 8px 12px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-approve { background: #27ae60; color: white; }
+        .btn-reject { background: #e74c3c; color: white; }
+        .btn-delete { background: #e74c3c; color: white; }
+        .btn:disabled { background: #95a5a6; cursor: not-allowed; }
+        .fa-spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <h1>Test Admin Functions</h1>
+    
+    <div class="test-section">
+        <h3>Test Approve Function</h3>
+        <button class="btn btn-approve" onclick="approveArticle(1)">
+            <i class="fas fa-check"></i> Approve Article
+        </button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test Reject Function</h3>
+        <button class="btn btn-reject" onclick="rejectArticle(2, 'Test Article Title')">
+            <i class="fas fa-times"></i> Reject Article
+        </button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test Delete Functions</h3>
+        <button class="btn btn-delete" onclick="deleteArticle(3, 'Test Article')">
+            <i class="fas fa-trash"></i> Delete Article
+        </button>
+        <button class="btn btn-delete" onclick="deleteCategory(1)">
+            <i class="fas fa-trash"></i> Delete Category
+        </button>
+        <button class="btn btn-delete" onclick="deleteUser(5)">
+            <i class="fas fa-trash"></i> Delete User
+        </button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test Filter Function</h3>
+        <button class="btn" onclick="filterPosts('all')">All Posts</button>
+        <button class="btn" onclick="filterPosts('draft')">Draft Posts</button>
+        <button class="btn" onclick="filterPosts('published')">Published Posts</button>
+        <button class="btn" onclick="filterPosts('rejected')">Rejected Posts</button>
+    </div>
+    
+    <script>
+        // Mock functions untuk testing
+        function approveArticle(articleId) {
+            console.log('Approve article:', articleId);
+            const btn = event.target.closest('button');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Article approved successfully!');
+                btn.innerHTML = '<i class="fas fa-check"></i> Approve Article';
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        function rejectArticle(articleId, articleTitle) {
+            const comment = prompt(`Berikan alasan penolakan untuk artikel "${articleTitle}":`);
+            if (!comment || !comment.trim()) {
+                alert('Alasan penolakan harus diisi!');
+                return;
+            }
+            
+            console.log('Reject article:', articleId, 'Comment:', comment);
+            const btn = event.target.closest('button');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Article rejected successfully!');
+                btn.innerHTML = '<i class="fas fa-times"></i> Reject Article';
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        function deleteArticle(articleId, articleTitle) {
+            if (!confirm(`Yakin ingin menghapus artikel "${articleTitle}"?\n\nTindakan ini tidak dapat dibatalkan!`)) return;
+            
+            console.log('Delete article:', articleId);
+            const btn = event.target.closest('button');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Article deleted successfully!');
+                btn.innerHTML = '<i class="fas fa-trash"></i> Delete Article';
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        function deleteCategory(categoryId) {
+            if (!confirm('Yakin ingin menghapus kategori ini?\n\nKategori yang memiliki artikel tidak dapat dihapus.')) return;
+            
+            console.log('Delete category:', categoryId);
+            const btn = event.target.closest('button');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Category deleted successfully!');
+                btn.innerHTML = '<i class="fas fa-trash"></i> Delete Category';
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        function deleteUser(userId) {
+            if (!confirm('Yakin ingin menghapus pengguna ini?\n\nSemua artikel dan data terkait akan ikut terhapus!')) return;
+            
+            console.log('Delete user:', userId);
+            const btn = event.target.closest('button');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('User deleted successfully!');
+                btn.innerHTML = '<i class="fas fa-trash"></i> Delete User';
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        function filterPosts(status) {
+            console.log('Filter posts by status:', status);
+            alert(`Filtering posts by: ${status}`);
+        }
+    </script>
+</body>
+</html>

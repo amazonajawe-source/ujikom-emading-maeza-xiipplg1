@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Final - Tombol Admin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f2f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .btn { padding: 10px 15px; margin: 5px; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.3s; }
+        .btn-approve { background: #28a745; color: white; }
+        .btn-reject { background: #ffc107; color: black; }
+        .btn-delete { background: #dc3545; color: white; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .test-item { padding: 20px; margin: 15px 0; border: 2px solid #e9ecef; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .status { padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; }
+        .status.draft { background: #fff3cd; color: #856404; }
+        .status.pending { background: #d1ecf1; color: #0c5460; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        .info { background: #e7f3ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Final - Tombol Admin</h1>
+        
+        <div class="info">
+            <strong>📋 Implementasi Baru:</strong><br>
+            • APPROVE: Form POST → process_admin.php<br>
+            • REJECT: JavaScript prompt → Form submit → process_admin.php<br>
+            • DELETE: Form POST → process_admin.php
+        </div>
+        
+        <div class="test-item">
+            <div>
+                <strong>📄 Artikel Test 1</strong><br>
+                <span class="status draft">DRAFT</span>
+                <small style="display: block; margin-top: 5px;">Perlu persetujuan admin</small>
+            </div>
+            <div>
+                <!-- APPROVE -->
+                <form method="POST" action="pages/process_admin.php" style="display:inline;">
+                    <input type="hidden" name="action" value="approve">
+                    <input type="hidden" name="article_id" value="101">
+                    <button type="submit" class="btn btn-approve" onclick="return confirm('Setujui artikel ini?')">
+                        <i class="fas fa-check"></i> APPROVE
+                    </button>
+                </form>
+                
+                <!-- REJECT -->
+                <button class="btn btn-reject" onclick="rejectArticle(101)">
+                    <i class="fas fa-times"></i> REJECT
+                </button>
+                
+                <!-- DELETE -->
+                <form method="POST" action="pages/process_admin.php" style="display:inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="article_id" value="101">
+                    <button type="submit" class="btn btn-delete" onclick="return confirm('Yakin hapus artikel ini?')">
+                        <i class="fas fa-trash"></i> DELETE
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="test-item">
+            <div>
+                <strong>📄 Artikel Test 2</strong><br>
+                <span class="status pending">PENDING</span>
+                <small style="display: block; margin-top: 5px;">Menunggu review admin</small>
+            </div>
+            <div>
+                <!-- APPROVE -->
+                <form method="POST" action="pages/process_admin.php" style="display:inline;">
+                    <input type="hidden" name="action" value="approve">
+                    <input type="hidden" name="article_id" value="102">
+                    <button type="submit" class="btn btn-approve" onclick="return confirm('Setujui artikel ini?')">
+                        <i class="fas fa-check"></i> APPROVE
+                    </button>
+                </form>
+                
+                <!-- REJECT -->
+                <button class="btn btn-reject" onclick="rejectArticle(102)">
+                    <i class="fas fa-times"></i> REJECT
+                </button>
+                
+                <!-- DELETE -->
+                <form method="POST" action="pages/process_admin.php" style="display:inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="article_id" value="102">
+                    <button type="submit" class="btn btn-delete" onclick="return confirm('Yakin hapus artikel ini?')">
+                        <i class="fas fa-trash"></i> DELETE
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #d4edda; border-radius: 10px; border-left: 5px solid #28a745;">
+            <h3>✅ Cara Test:</h3>
+            <ol>
+                <li><strong>APPROVE:</strong> Klik hijau → Konfirmasi → Lihat alert "berhasil disetujui"</li>
+                <li><strong>REJECT:</strong> Klik kuning → Isi alasan → Lihat alert "berhasil ditolak"</li>
+                <li><strong>DELETE:</strong> Klik merah → Konfirmasi → Lihat alert "berhasil dihapus"</li>
+            </ol>
+            <p><strong>Note:</strong> Semua tombol sekarang menggunakan file <code>process_admin.php</code> yang terpisah untuk handling yang lebih clean.</p>
+        </div>
+    </div>
+
+    <script>
+        function rejectArticle(articleId) {
+            const comment = prompt('Alasan penolakan:');
+            if(!comment || !comment.trim()) {
+                alert('Alasan harus diisi!');
+                return;
+            }
+            
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = 'pages/process_admin.php';
+            form.innerHTML = `
+                <input type="hidden" name="action" value="reject">
+                <input type="hidden" name="article_id" value="${articleId}">
+                <input type="hidden" name="comment" value="${comment.trim()}">
+            `;
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Logo Styles untuk semua halaman */
+
+.logo {
+    width: 100px;
+}
+
+/* Sidebar Logo (Admin) */
+.sidebar-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-right: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard Header Logo (Guru & Siswa) */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboard-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .sidebar-logo {
+        width: 35px;
+        height: 35px;
+    }
+}

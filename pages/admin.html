@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - E-Mading</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-newspaper"></i>
+                <h3>E-Mading Admin</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#posts" class="nav-item" data-section="posts">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Kelola Postingan</span>
+                </a>
+                <a href="#categories" class="nav-item" data-section="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Kategori</span>
+                </a>
+                <a href="#users" class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Pengguna</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="Admin">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>25</h3>
+                            <p>Total Postingan</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,234</h3>
+                            <p>Total Views</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Pengguna Aktif</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>89</h3>
+                            <p>Komentar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="recent-posts">
+                        <h3>Postingan Terbaru</h3>
+                        <div class="post-list">
+                            <div class="post-item">
+                                <img src="https://via.placeholder.com/60" alt="Post">
+                                <div class="post-info">
+                                    <h4>Pengumuman Ujian Semester</h4>
+                                    <p>Jadwal ujian semester genap 2024...</p>
+                                    <small>2 jam yang lalu</small>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Posts Section -->
+            <section id="posts" class="content-section">
+                <div class="section-header">
+                    <h2>Kelola Postingan</h2>
+                    <button class="btn-primary" onclick="showAddPostModal()">
+                        <i class="fas fa-plus"></i>
+                        Tambah Postingan
+                    </button>
+                </div>
+                
+                <div class="posts-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Judul</th>
+                                <th>Kategori</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="postsTableBody">
+                            <tr>
+                                <td>Pengumuman Ujian Semester</td>
+                                <td>Akademik</td>
+                                <td><span class="status published">Published</span></td>
+                                <td>15 Jan 2024</td>
+                                <td>                                    <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="categories" class="content-section">
+                <div class="section-header">
+                    <h2>Kategori</h2>
+                    <button class="btn-primary" onclick="showAddCategoryModal()">
+                        <i class="fas fa-plus"></i>
+                        Tambah Kategori
+                    </button>
+                </div>
+                
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Akademik</h4>
+                        <p>12 postingan</p>
+                        <div class="category-actions">
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="content-section">
+                <div class="section-header">
+                    <h2>Pengguna</h2>
+                    <button class="btn-primary" onclick="showAddUserModal()">
+                        <i class="fas fa-plus"></i>
+                        Tambah Pengguna
+                    </button>
+                </div>
+                
+                <div class="users-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>john@example.com</td>
+                                <td>Editor</td>
+                                <td><span class="status active">Aktif</span></td>
+                                <td>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <h2>Pengaturan</h2>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label>Nama Situs</label>
+                        <input type="text" value="E-Mading Sekolah">
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <textarea>Sistem informasi elektronik untuk mading sekolah</textarea>
+                    </div>
+                    <button class="btn-primary">Simpan Pengaturan</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Add Post -->
+    <div id="addPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Postingan Baru</h3>
+                <span class="close" onclick="closeModal('addPostModal')">&times;</span>
+            </div>
+            <form id="addPostForm">
+                <div class="form-group">
+                    <label>Judul</label>
+                    <input type="text" id="postTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="postCategory" required>
+                        <option value="">Pilih Kategori</option>
+                        <option value="akademik">Akademik</option>
+                        <option value="ekstrakurikuler">Ekstrakurikuler</option>
+                        <option value="pengumuman">Pengumuman</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Konten</label>
+                    <textarea id="postContent" rows="6" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Gambar</label>
+                    <input type="file" id="postImage" accept="image/*">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addPostModal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin-script.js"></script>
+</body>
+</html>

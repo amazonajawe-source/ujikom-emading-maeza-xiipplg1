@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Like Button</title>
+    <link rel="stylesheet" href="css/emading.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { padding: 50px; font-family: Arial, sans-serif; }
+        .test-container { max-width: 500px; margin: 0 auto; }
+        .test-article { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .debug-info { background: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 20px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-article">
+            <h2>Test Artikel Like</h2>
+            <p>Klik tombol like di bawah untuk menguji sistem:</p>
+            
+            <div class="artikel-actions" style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                <button class="like-btn" data-artikel-id="14">
+                    <i class="fas fa-heart"></i>
+                    <span class="like-count">0</span>
+                    <span class="like-text">Suka</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="debug-info">
+            <strong>Debug Info:</strong><br>
+            <div id="debug-output">Loading...</div>
+        </div>
+    </div>
+
+    <script src="js/like-handler.js"></script>
+    <script>
+        // Debug output
+        fetch('debug-like.php')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('debug-output').innerHTML = 
+                'Status: ' + (data.success ? 'OK' : 'ERROR') + '<br>' +
+                'Message: ' + data.message + '<br>' +
+                (data.anonymous_id ? 'Anonymous ID: ' + data.anonymous_id + '<br>' : '') +
+                (data.test_article_id ? 'Test Article ID: ' + data.test_article_id : '');
+        })
+        .catch(error => {
+            document.getElementById('debug-output').innerHTML = 'Error: ' + error.message;
+        });
+    </script>
+</body>
+</html>

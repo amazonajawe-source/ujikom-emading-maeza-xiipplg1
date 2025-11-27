@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User - E-Mading</title>
+    <link rel="stylesheet" href="../css/user-dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="user-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-newspaper"></i> E-Mading</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                    <span>User</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2>Selamat Datang di E-Mading!</h2>
+                <p>Jelajahi postingan terbaru dan informasi penting dari sekolah</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari postingan..." id="searchInput">
+                </div>
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="all">Semua</button>
+                    <button class="filter-btn" data-category="akademik">Akademik</button>
+                    <button class="filter-btn" data-category="ekstrakurikuler">Ekstrakurikuler</button>
+                    <button class="filter-btn" data-category="pengumuman">Pengumuman</button>
+                </div>
+            </div>
+
+            <!-- Posts Grid -->
+            <div class="posts-grid" id="postsGrid">
+                <div class="post-card" data-category="akademik">
+                    <img src="https://via.placeholder.com/300x200" alt="Post Image">
+                    <div class="post-content">
+                        <div class="post-category">Akademik</div>
+                        <h3>Pengumuman Ujian Semester</h3>
+                        <p>Jadwal ujian semester genap 2024 akan dimulai pada tanggal 20 Januari 2024. Semua siswa diharapkan mempersiapkan diri dengan baik.</p>
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Jan 2024</span>
+                            <span><i class="fas fa-eye"></i> 234 views</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openPost(1)">Baca Selengkapnya</button>
+                    </div>
+                </div>
+
+                <div class="post-card" data-category="ekstrakurikuler">
+                    <img src="https://via.placeholder.com/300x200" alt="Post Image">
+                    <div class="post-content">
+                        <div class="post-category">Ekstrakurikuler</div>
+                        <h3>Lomba Karya Tulis Ilmiah</h3>
+                        <p>Pendaftaran lomba karya tulis ilmiah tingkat sekolah dibuka hingga 30 Januari 2024. Tema: "Teknologi untuk Masa Depan".</p>
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar"></i> 14 Jan 2024</span>
+                            <span><i class="fas fa-eye"></i> 156 views</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openPost(2)">Baca Selengkapnya</button>
+                    </div>
+                </div>
+
+                <div class="post-card" data-category="pengumuman">
+                    <img src="https://via.placeholder.com/300x200" alt="Post Image">
+                    <div class="post-content">
+                        <div class="post-category">Pengumuman</div>
+                        <h3>Libur Semester Genap</h3>
+                        <p>Libur semester genap akan dimulai pada tanggal 1 Februari 2024 hingga 15 Februari 2024. Selamat berlibur!</p>
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar"></i> 13 Jan 2024</span>
+                            <span><i class="fas fa-eye"></i> 89 views</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openPost(3)">Baca Selengkapnya</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Post Detail -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Judul Postingan</h3>
+                <span class="close" onclick="closePostModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="Post Image">
+                <div id="modalContent">
+                    <p>Konten postingan akan ditampilkan di sini...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/user-dashboard.js"></script>
+</body>
+</html>

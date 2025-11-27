@@ -1,0 +1,20 @@
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Database config (if contains sensitive info)
+# config/database.php
+
+# Cache
+cache/

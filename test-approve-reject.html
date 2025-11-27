@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Approve & Reject Functions</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .btn {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-approve {
+            background: linear-gradient(135deg, #51cf66, #40c057);
+            color: white;
+        }
+        .btn-reject {
+            background: linear-gradient(135deg, #ff9f43, #ff6348);
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            max-width: 90%;
+        }
+        .modal textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+        }
+        .modal-buttons {
+            text-align: right;
+            margin-top: 15px;
+        }
+        .modal-buttons button {
+            margin-left: 10px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+        }
+        .btn-confirm {
+            background: #e74c3c;
+            color: white;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test Tombol Approve & Reject</h1>
+        <p>Test fungsi approve dan reject artikel untuk memastikan semuanya bekerja dengan baik.</p>
+        
+        <div class="test-section">
+            <h3>📝 Test Artikel Sample</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <div>
+                    <strong>Judul:</strong> "Contoh Artikel untuk Testing"<br>
+                    <small>Status: <span class="status" style="background: #fff3cd; color: #856404;">Pending</span></small>
+                </div>
+                <div>
+                    <button class="btn btn-approve" onclick="testApprove(123)">
+                        <i class="fas fa-check"></i> Approve
+                    </button>
+                    <button class="btn btn-reject" onclick="testReject(123, 'Contoh Artikel untuk Testing')">
+                        <i class="fas fa-times"></i> Reject
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 Test Results</h3>
+            <div id="testResults">
+                <p>Belum ada test yang dijalankan.</p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Manual Test</h3>
+            <p>Gunakan tombol di bawah untuk test manual:</p>
+            <button class="btn btn-approve" onclick="manualApprove()">
+                <i class="fas fa-check"></i> Test Approve Function
+            </button>
+            <button class="btn btn-reject" onclick="manualReject()">
+                <i class="fas fa-times"></i> Test Reject Function
+            </button>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div id="testModal" class="modal">
+        <div class="modal-content">
+            <h3>Test Reject Modal</h3>
+            <p>Masukkan alasan penolakan:</p>
+            <textarea id="testComment" placeholder="Masukkan alasan penolakan..."></textarea>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeTestModal()">Batal</button>
+                <button class="btn-confirm" onclick="confirmTestReject()">Tolak</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let testArticleId = null;
+        
+        // Test approve function
+        function testApprove(articleId) {
+            if(!confirm('Test approve artikel ini?')) return;
+            
+            const btn = event.target.closest('button');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                addTestResult('✅ Approve function berhasil ditest', 'success');
+                btn.innerHTML = originalHtml;
+                btn.disabled = false;
+                
+                // Update status
+                const statusEl = document.querySelector('.status');
+                statusEl.textContent = 'Published';
+                statusEl.className = 'status success';
+            }, 2000);
+        }
+        
+        // Test reject function
+        function testReject(articleId, articleTitle) {
+            testArticleId = articleId;
+            document.getElementById('testModal').style.display = 'block';
+            document.getElementById('testComment').value = '';
+            document.getElementById('testComment').focus();
+        }
+        
+        function confirmTestReject() {
+            const comment = document.getElementById('testComment').value.trim();
+            if(!comment) {
+                alert('Alasan penolakan harus diisi!');
+                return;
+            }
+            
+            document.getElementById('testModal').style.display = 'none';
+            
+            // Simulate API call
+            setTimeout(() => {
+                addTestResult('❌ Reject function berhasil ditest dengan alasan: "' + comment + '"', 'error');
+                
+                // Update status
+                const statusEl = document.querySelector('.status');
+                statusEl.textContent = 'Rejected';
+                statusEl.className = 'status error';
+            }, 1000);
+        }
+        
+        function closeTestModal() {
+            document.getElementById('testModal').style.display = 'none';
+            testArticleId = null;
+        }
+        
+        // Manual test functions
+        function manualApprove() {
+            addTestResult('🔧 Manual approve test - Function called successfully', 'success');
+        }
+        
+        function manualReject() {
+            addTestResult('🔧 Manual reject test - Modal should open', 'success');
+            testReject(999, 'Manual Test Article');
+        }
+        
+        // Add test result
+        function addTestResult(message, type) {
+            const resultsDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            if(resultsDiv.innerHTML.includes('Belum ada test')) {
+                resultsDiv.innerHTML = '';
+            }
+            
+            const resultItem = document.createElement('div');
+            resultItem.style.cssText = `
+                padding: 10px;
+                margin: 5px 0;
+                border-radius: 5px;
+                background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
+                color: ${type === 'success' ? '#155724' : '#721c24'};
+                border-left: 4px solid ${type === 'success' ? '#28a745' : '#dc3545'};
+            `;
+            resultItem.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+            
+            resultsDiv.appendChild(resultItem);
+            resultsDiv.scrollTop = resultsDiv.scrollHeight;
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('testModal');
+            if (event.target == modal) {
+                closeTestModal();
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addTestResult('🚀 Test environment initialized', 'success');
+        });
+    </script>
+</body>
+</html>

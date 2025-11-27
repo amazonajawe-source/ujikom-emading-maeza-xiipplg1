@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Delete Article</title>
+    <link rel="stylesheet" href="css/emading.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { padding: 50px; font-family: Arial, sans-serif; }
+        .test-container { max-width: 600px; margin: 0 auto; }
+        .test-article { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .test-buttons { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+        .test-btn { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; }
+        .delete-test { background: #e74c3c; color: white; }
+        .login-test { background: #3498db; color: white; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-article">
+            <h2>Test Delete Artikel</h2>
+            <p>Untuk menguji fitur delete artikel, Anda perlu login terlebih dahulu.</p>
+            
+            <div class="test-buttons">
+                <button class="test-btn login-test" onclick="window.location.href='login.php'">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="test-btn delete-test" onclick="testDelete()">
+                    <i class="fas fa-trash"></i> Test Delete (ID: 14)
+                </button>
+            </div>
+        </div>
+        
+        <div class="test-article">
+            <h3>Cara Test Delete:</h3>
+            <ol>
+                <li>Login dengan salah satu akun:
+                    <ul>
+                        <li><strong>Admin</strong>: admin@example.com / admin123</li>
+                        <li><strong>Guru</strong>: guru@example.com / guru123</li>
+                        <li><strong>Siswa</strong>: siswa@example.com / siswa123</li>
+                    </ul>
+                </li>
+                <li>Klik tombol "Test Delete" di atas</li>
+                <li>Atau buka halaman utama dan cari tombol delete di artikel</li>
+                <li>Konfirmasi delete di dialog yang muncul</li>
+            </ol>
+        </div>
+        
+        <div class="test-article">
+            <h3>Lokasi Tombol Delete:</h3>
+            <ul>
+                <li><strong>Halaman Utama</strong>: Ikon trash kecil di pojok kanan artikel (hanya untuk penulis/admin)</li>
+                <li><strong>Halaman Artikel</strong>: Tombol "Hapus" di bawah artikel (hanya untuk penulis/admin)</li>
+                <li><strong>Dashboard</strong>: Tombol trash di tabel artikel</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/delete-handler.js"></script>
+    <script>
+        function testDelete() {
+            // Test delete function
+            deleteArticle(14, 'Test Artikel');
+        }
+    </script>
+</body>
+</html>

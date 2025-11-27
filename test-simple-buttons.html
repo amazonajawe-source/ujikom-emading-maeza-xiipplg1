@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Simple Buttons</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .btn { padding: 10px 15px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-warning { background: #ffc107; color: black; }
+        .btn-danger { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Test Tombol Admin</h1>
+    
+    <h3>Test Approve</h3>
+    <button class="btn btn-success" onclick="approveArticle(123)">
+        <i class="fas fa-check"></i> Approve Article
+    </button>
+    
+    <h3>Test Reject</h3>
+    <button class="btn btn-warning" onclick="rejectArticle(123, 'Test Article')">
+        <i class="fas fa-times"></i> Reject Article
+    </button>
+    
+    <h3>Test Delete</h3>
+    <button class="btn btn-danger" onclick="deleteArticle(123, 'Test Article')">
+        <i class="fas fa-trash"></i> Delete Article
+    </button>
+
+    <script>
+        function approveArticle(articleId) {
+            if(!confirm('Setujui artikel ini untuk dipublikasi?')) return;
+            
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = 'pages/approve_article.php';
+            form.innerHTML = '<input type="hidden" name="article_id" value="' + articleId + '">';
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        function rejectArticle(articleId, articleTitle) {
+            const comment = prompt('Berikan alasan penolakan artikel "' + articleTitle + '":');
+            if(!comment || !comment.trim()) {
+                alert('Alasan penolakan harus diisi!');
+                return;
+            }
+            
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = 'pages/reject_article.php';
+            form.innerHTML = '<input type="hidden" name="article_id" value="' + articleId + '">' +
+                            '<input type="hidden" name="comment" value="' + comment.trim() + '">';
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        function deleteArticle(articleId, articleTitle) {
+            if(!confirm('Yakin ingin menghapus artikel "' + articleTitle + '"?\n\nTindakan ini tidak dapat dibatalkan!')) return;
+            
+            window.location.href = 'pages/delete_artikel_simple.php?id=' + articleId;
+        }
+    </script>
+</body>
+</html>
